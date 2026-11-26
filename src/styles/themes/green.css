@@ -1,0 +1,15 @@
+/*
+ * green brand preset for @shared/ui. Import it after the base stylesheet:
+ *   @import "@shared/ui/styles.css";
+ *   @import "@shared/ui/themes/green.css";
+ * Or copy these two rules into your own CSS and tune the values.
+ */
+:root {
+  --brand: oklch(0.627 0.194 149.214);
+  --brand-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --brand: oklch(0.723 0.219 149.579);
+  --brand-foreground: oklch(0.985 0 0);
+}

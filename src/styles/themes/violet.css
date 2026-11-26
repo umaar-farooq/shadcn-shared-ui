@@ -1,0 +1,15 @@
+/*
+ * violet brand preset for @shared/ui. Import it after the base stylesheet:
+ *   @import "@shared/ui/styles.css";
+ *   @import "@shared/ui/themes/violet.css";
+ * Or copy these two rules into your own CSS and tune the values.
+ */
+:root {
+  --brand: oklch(0.541 0.281 293.009);
+  --brand-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --brand: oklch(0.606 0.25 292.717);
+  --brand-foreground: oklch(0.985 0 0);
+}

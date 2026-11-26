@@ -1,0 +1,15 @@
+/*
+ * orange brand preset for @shared/ui. Import it after the base stylesheet:
+ *   @import "@shared/ui/styles.css";
+ *   @import "@shared/ui/themes/orange.css";
+ * Or copy these two rules into your own CSS and tune the values.
+ */
+:root {
+  --brand: oklch(0.646 0.222 41.116);
+  --brand-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --brand: oklch(0.705 0.213 47.604);
+  --brand-foreground: oklch(0.985 0 0);
+}

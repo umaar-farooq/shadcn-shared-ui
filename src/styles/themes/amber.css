@@ -1,0 +1,15 @@
+/*
+ * amber brand preset for @shared/ui. Import it after the base stylesheet:
+ *   @import "@shared/ui/styles.css";
+ *   @import "@shared/ui/themes/amber.css";
+ * Or copy these two rules into your own CSS and tune the values.
+ */
+:root {
+  --brand: oklch(0.666 0.179 58.318);
+  --brand-foreground: oklch(0.205 0 0);
+}
+
+.dark {
+  --brand: oklch(0.769 0.188 70.08);
+  --brand-foreground: oklch(0.205 0 0);
+}

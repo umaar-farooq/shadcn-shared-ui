@@ -1,0 +1,15 @@
+/*
+ * emerald brand preset for @shared/ui. Import it after the base stylesheet:
+ *   @import "@shared/ui/styles.css";
+ *   @import "@shared/ui/themes/emerald.css";
+ * Or copy these two rules into your own CSS and tune the values.
+ */
+:root {
+  --brand: oklch(0.596 0.145 163.225);
+  --brand-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --brand: oklch(0.696 0.17 162.48);
+  --brand-foreground: oklch(0.985 0 0);
+}

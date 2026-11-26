@@ -1,0 +1,15 @@
+/*
+ * teal brand preset for @shared/ui. Import it after the base stylesheet:
+ *   @import "@shared/ui/styles.css";
+ *   @import "@shared/ui/themes/teal.css";
+ * Or copy these two rules into your own CSS and tune the values.
+ */
+:root {
+  --brand: oklch(0.6 0.118 184.704);
+  --brand-foreground: oklch(0.985 0 0);
+}
+
+.dark {
+  --brand: oklch(0.704 0.14 182.503);
+  --brand-foreground: oklch(0.985 0 0);
+}

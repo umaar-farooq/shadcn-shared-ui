@@ -1,0 +1,5 @@
+/* This is all a consuming app needs. It replaces `@import "tailwindcss"`. */
+@import "@shared/ui/styles.css";
+
+/* Pick a preset, or set --brand yourself (the playground UI does this live): */
+/* @import "@shared/ui/themes/blue.css"; */
