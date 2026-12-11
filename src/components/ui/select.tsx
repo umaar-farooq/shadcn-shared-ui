@@ -52,8 +52,11 @@ function SelectTrigger({
 function SelectContent({
   className,
   children,
-  position = "item-aligned",
-  align = "center",
+  // @shared/ui: open as a dropdown panel below the trigger (shadcn's default,
+  // "item-aligned", overlays the trigger like a native <select>). Keep this if
+  // the component is re-added with `pnpm ui:add select --overwrite`.
+  position = "popper",
+  align = "start",
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
