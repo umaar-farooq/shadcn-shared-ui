@@ -14,6 +14,11 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
   Checkbox,
   Dialog,
   DialogContent,
@@ -39,6 +44,7 @@ import {
   SelectValue,
   Separator,
   Skeleton,
+  Slider,
   Switch,
   Table,
   TableBody,
@@ -84,6 +90,7 @@ export function App() {
   const [preset, setPreset] = useState("neutral")
   const [custom, setCustom] = useState<string | null>(null)
   const [progress, setProgress] = useState(35)
+  const [volume, setVolume] = useState([60])
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
@@ -269,6 +276,14 @@ export function App() {
                   </Button>
                 </div>
               </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <Label htmlFor="volume">Volume</Label>
+                  <span className="text-muted-foreground">{volume[0]}</span>
+                </div>
+                <Slider id="volume" value={volume} onValueChange={setVolume} max={100} step={1} />
+                <Slider defaultValue={[20, 80]} max={100} step={5} aria-label="Price range" />
+              </div>
             </CardContent>
             <CardFooter>
               <Button className="w-full">Save changes</Button>
@@ -281,6 +296,7 @@ export function App() {
             <TabsTrigger value="table">Table</TabsTrigger>
             <TabsTrigger value="alert">Alert</TabsTrigger>
             <TabsTrigger value="loading">Loading</TabsTrigger>
+            <TabsTrigger value="carousel">Carousel</TabsTrigger>
           </TabsList>
           <TabsContent value="table">
             <Card>
@@ -332,6 +348,25 @@ export function App() {
                 <Skeleton className="h-24 w-full" />
               </CardContent>
             </Card>
+          </TabsContent>
+          <TabsContent value="carousel">
+            <div className="px-12 py-4">
+              <Carousel opts={{ align: "start", loop: true }}>
+                <CarouselContent>
+                  {Array.from({ length: 6 }, (_, i) => (
+                    <CarouselItem key={i} className="basis-1/2 md:basis-1/3">
+                      <Card>
+                        <CardContent className="flex aspect-square items-center justify-center p-6">
+                          <span className="text-3xl font-semibold">{i + 1}</span>
+                        </CardContent>
+                      </Card>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
+            </div>
           </TabsContent>
         </Tabs>
       </div>
