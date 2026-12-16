@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Info, Moon, Sun } from "lucide-react"
+import { ChevronLeft, ChevronRight, Info, Moon, Sun } from "lucide-react"
 import {
   Alert,
   AlertDescription,
@@ -91,6 +91,7 @@ export function App() {
   const [custom, setCustom] = useState<string | null>(null)
   const [progress, setProgress] = useState(35)
   const [volume, setVolume] = useState([60])
+  const [price, setPrice] = useState([1000000, 2500000])
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
@@ -282,7 +283,24 @@ export function App() {
                   <span className="text-muted-foreground">{volume[0]}</span>
                 </div>
                 <Slider id="volume" value={volume} onValueChange={setVolume} max={100} step={1} />
-                <Slider defaultValue={[20, 80]} max={100} step={5} aria-label="Price range" />
+                <Slider defaultValue={[20, 80]} max={100} step={5} aria-label="Range" />
+              </div>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-sm">
+                  <span>Price</span>
+                  <span className="text-muted-foreground">
+                    PKR {price[0].toLocaleString("en-US")} – {price[1].toLocaleString("en-US")}
+                  </span>
+                </div>
+                <Slider
+                  value={price}
+                  onValueChange={setPrice}
+                  min={500000}
+                  max={3500000}
+                  step={50000}
+                  thumbLabels={["Minimum price", "Maximum price"]}
+                  getAriaValueText={(v) => `PKR ${v.toLocaleString("en-US")}`}
+                />
               </div>
             </CardContent>
             <CardFooter>
@@ -365,6 +383,27 @@ export function App() {
                 </CarouselContent>
                 <CarouselPrevious />
                 <CarouselNext />
+              </Carousel>
+            </div>
+            <div className="px-12 py-4">
+              <Carousel>
+                <CarouselContent>
+                  {["Road", "Gravel", "Mountain"].map((bike) => (
+                    <CarouselItem key={bike}>
+                      <Card>
+                        <CardContent className="flex h-32 items-center justify-center p-6">
+                          <span className="text-xl font-semibold">{bike} bike</span>
+                        </CardContent>
+                      </Card>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious aria-label="Previous bike">
+                  <ChevronLeft />
+                </CarouselPrevious>
+                <CarouselNext aria-label="Next bike">
+                  <ChevronRight />
+                </CarouselNext>
               </Carousel>
             </div>
           </TabsContent>

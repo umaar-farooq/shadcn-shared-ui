@@ -10,8 +10,16 @@ function Slider({
   value,
   min = 0,
   max = 100,
+  thumbLabels,
+  getAriaValueText,
+  onValueChange,
   ...props
-}: React.ComponentProps<typeof SliderPrimitive.Root>) {
+}: React.ComponentProps<typeof SliderPrimitive.Root> & {
+  /** @shared/ui: `aria-label` for each handle, by index. Missing entries keep Radix's default. */
+  thumbLabels?: string[]
+  /** @shared/ui: `aria-valuetext` for each handle, e.g. `(v) => "PKR " + v.toLocaleString()`. */
+  getAriaValueText?: (value: number, index: number) => string
+}) {
   const _values = React.useMemo(
     () =>
       Array.isArray(value)
@@ -22,6 +30,17 @@ function Slider({
     [value, defaultValue, min, max]
   )
 
+  // @shared/ui: when uncontrolled, mirror the value so aria-valuetext follows the drag.
+  const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
+  const currentValue = value ?? uncontrolledValue
+  const handleValueChange = React.useCallback(
+    (next: number[]) => {
+      if (value === undefined) setUncontrolledValue(next)
+      onValueChange?.(next)
+    },
+    [value, onValueChange]
+  )
+
   return (
     <SliderPrimitive.Root
       data-slot="slider"
@@ -29,6 +48,7 @@ function Slider({
       value={value}
       min={min}
       max={max}
+      onValueChange={handleValueChange}
       className={cn(
         "relative flex w-full touch-none items-center select-none data-[disabled]:opacity-50 data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col",
         className
@@ -48,13 +68,22 @@ function Slider({
           )}
         />
       </SliderPrimitive.Track>
-      {Array.from({ length: _values.length }, (_, index) => (
-        <SliderPrimitive.Thumb
-          data-slot="slider-thumb"
-          key={index}
-          className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
-        />
-      ))}
+      {Array.from({ length: _values.length }, (_, index) => {
+        // Radix spreads Thumb props over its own default label, so only set these when defined.
+        const label = thumbLabels?.[index]
+        const current = currentValue?.[index]
+        return (
+          <SliderPrimitive.Thumb
+            data-slot="slider-thumb"
+            key={index}
+            {...(label !== undefined && { "aria-label": label })}
+            {...(getAriaValueText && current !== undefined && {
+              "aria-valuetext": getAriaValueText(current, index),
+            })}
+            className="block size-4 shrink-0 rounded-full border border-primary bg-white shadow-sm ring-ring/50 transition-[color,box-shadow] hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
+          />
+        )
+      })}
     </SliderPrimitive.Root>
   )
 }

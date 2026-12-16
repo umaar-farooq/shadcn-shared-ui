@@ -64,7 +64,7 @@ The package ships compiled ESM, type declarations and the stylesheets in `dist/`
 **From a git tag** (no registry needed). Tag a release here, then in the app:
 
 ```json
-{ "dependencies": { "@shared/ui": "github:<owner>/shadcn-shared-ui#v0.2.0" } }
+{ "dependencies": { "@shared/ui": "github:<owner>/shadcn-shared-ui#v0.2.1" } }
 ```
 
 The package builds itself on install through its `prepare` script (verified with pnpm 10). If `node_modules/@shared/ui/dist` is missing after install because the package manager skipped dependency scripts, allow it in the app's `package.json`:
@@ -99,7 +99,13 @@ pnpm ui:add sonner calendar
 
 Use the script rather than `shadcn add` directly: shadcn 4.23 rewrites the `cn` import to a package literally named `cn` and installs it, and the script undoes both. Components come from the official registry with `style: new-york`, `baseColor: neutral` and `rsc: true` (`components.json`). Components that bring their own dependency (`sonner`, `calendar`, `chart`, `command`, `drawer`, `form`, `input-otp`, `resizable`) are not included yet; the CLI adds the dependency when you add them.
 
-Local changes to shadcn's defaults are marked with an `// @shared/ui:` comment; re-apply them if you overwrite a component. Today there is one: `SelectContent` opens as a dropdown below the trigger (`position="popper"`, `align="start"`) instead of shadcn's native-looking `item-aligned`. Pass `position="item-aligned"` to get the old behaviour back for a single select. Components that depend on `button` (such as `carousel`) make the CLI ask to overwrite `button.tsx`; answer no.
+Local changes to shadcn's defaults are marked with an `// @shared/ui:` comment; re-apply them if you overwrite a component. Today there are three:
+
+- `SelectContent` opens as a dropdown below the trigger (`position="popper"`, `align="start"`) instead of shadcn's native-looking `item-aligned`. Pass `position="item-aligned"` to get the old behaviour back for a single select.
+- `Slider` takes `thumbLabels` (an `aria-label` per handle) and `getAriaValueText` (an `aria-valuetext` per handle).
+- `CarouselPrevious` and `CarouselNext` render their `children` instead of the default arrow when given some, e.g. `<CarouselNext aria-label="Next bike"><ChevronRight /></CarouselNext>`.
+
+Components that depend on `button` (such as `carousel`) make the CLI ask to overwrite `button.tsx`; answer no.
 
 If a new component introduces colour variables, the CLI appends them to `src/styles/globals.css`. Decide whether they should follow `--brand` and edit accordingly.
 
